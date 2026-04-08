@@ -1,0 +1,55 @@
+# Projeto de Teste de Performance com JMeter
+
+# Objetivo
+Este projeto tem como objetivo executar um teste de performance no fluxo da aplicação **BlazeDemo**, simulando o caminho completo de compra de passagem:
+
+1. Acessar a página inicial
+2. Buscar voos
+3. Escolher um voo
+4. Finalizar a compra
+
+O cenário foi preparado para validar os seguintes requisitos de desempenho:
+
+- **Throughput alvo:** 250 requisições por segundo
+- **Latência alvo:** 90% das requisições abaixo de 2 segundos
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+## Estrutura do teste
+O script JMeter foi montado com os seguintes componentes principais:
+
+- Thread Group* para simulação de usuários virtuais
+- Constant Throughput Timer** para tentar manter a taxa de requisições desejada
+- HTTP Request Defaults** para centralizar host, protocolo e timeouts
+- HTTP Cookie Manager** para gerenciamento de sessão
+- HTTP Header Manager** para simular requisições mais próximas de um navegador real
+- Requests HTTP** correspondentes ao fluxo do sistema
+- Regex Extractors* para capturar dados dinâmicos da resposta
+- Response Assertions* para validar o retorno esperado em cada etapa
+- Summary Report* e *Aggregate Report** para análise de desempenho
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+## Instruções para a execução do script
+
+# Pré-requisitos
+Antes de executar o teste, garantir que os seguintes itens estejam instalados:
+
+- *Java* configurado na máquina
+- *Apache JMeter** instalado
+- Arquivo de teste `.jmx`
+
+# Execução pela interface do JMeter
+1. Abrir o Apache JMeter.
+2. Ir em **File > Open**.
+3. Selecionar o arquivo `.jmx` do projeto.
+4. Validar se os elementos do teste foram carregados corretamente.
+5. Revisar, se necessário:
+   - número de threads
+   - ramp-up
+   - duração do teste
+   - target throughput
+
+
+6. Executar o teste clicando no botão *Start*.
+
